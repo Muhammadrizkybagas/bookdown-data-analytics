@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-03-08">
+
+<title>INTERACTIVE DASHBOARD – Looker Studio Data Analytics Bootcamp</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2c70ee9cb39a79c0c719330d5428fe92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter1.html"><strong>BAB</strong></a></li><li class="breadcrumb-item"><a href="./chapter2.html">2. Interactive Dashboard</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./img/itsb.jpg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./img/itsb.jpg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Looker Studio Data Analytics Bootcamp</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Muhammadrizkybagas" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://instagram.com/mhmmd.rizky_bagas" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-instagram"></i></a>
+    <a href="https://muhammadrizkybagas.github.io/portofolio1/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>CONTENT</strong></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>BAB</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Looker Studio Fundamentals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2. Interactive Dashboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Dashboard Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Dashboard Development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Real Estate Case Dashboard</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#time-filtering" id="toc-time-filtering" class="nav-link active" data-scroll-target="#time-filtering"><span class="header-section-number">1</span> Time Filtering</a>
+  <ul class="collapse">
+  <li><a href="#date-range-filter" id="toc-date-range-filter" class="nav-link" data-scroll-target="#date-range-filter"><span class="header-section-number">1.1</span> Date Range Filter</a></li>
+  </ul></li>
+  <li><a href="#category-filtering" id="toc-category-filtering" class="nav-link" data-scroll-target="#category-filtering"><span class="header-section-number">2</span> Category Filtering</a>
+  <ul class="collapse">
+  <li><a href="#create-filter" id="toc-create-filter" class="nav-link" data-scroll-target="#create-filter"><span class="header-section-number">2.1</span> Create Filter</a></li>
+  <li><a href="#add-filter" id="toc-add-filter" class="nav-link" data-scroll-target="#add-filter"><span class="header-section-number">2.2</span> Add Filter</a></li>
+  <li><a href="#drop-down-filter" id="toc-drop-down-filter" class="nav-link" data-scroll-target="#drop-down-filter"><span class="header-section-number">2.3</span> Drop-down Filter</a>
+  <ul class="collapse">
+  <li><a href="#create-a-drop-down-filter" id="toc-create-a-drop-down-filter" class="nav-link" data-scroll-target="#create-a-drop-down-filter"><span class="header-section-number">2.3.1</span> Create a Drop-down Filter</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#segmentation" id="toc-segmentation" class="nav-link" data-scroll-target="#segmentation"><span class="header-section-number">3</span> Segmentation</a>
+  <ul class="collapse">
+  <li><a href="#segment-filtering" id="toc-segment-filtering" class="nav-link" data-scroll-target="#segment-filtering"><span class="header-section-number">3.1</span> Segment Filtering</a>
+  <ul class="collapse">
+  <li><a href="#chart-level-filters" id="toc-chart-level-filters" class="nav-link" data-scroll-target="#chart-level-filters"><span class="header-section-number">3.1.1</span> Chart-level filters</a></li>
+  <li><a href="#page-level-filters" id="toc-page-level-filters" class="nav-link" data-scroll-target="#page-level-filters"><span class="header-section-number">3.1.2</span> Page-level filters</a></li>
+  <li><a href="#report-level-filters" id="toc-report-level-filters" class="nav-link" data-scroll-target="#report-level-filters"><span class="header-section-number">3.1.3</span> Report-level filters</a></li>
+  <li><a href="#adding-interactive-filter-controls" id="toc-adding-interactive-filter-controls" class="nav-link" data-scroll-target="#adding-interactive-filter-controls"><span class="header-section-number">3.1.4</span> Adding interactive filter controls</a></li>
+  <li><a href="#grouping-filter-controls-with-specific-charts" id="toc-grouping-filter-controls-with-specific-charts" class="nav-link" data-scroll-target="#grouping-filter-controls-with-specific-charts"><span class="header-section-number">3.1.5</span> Grouping filter controls with specific charts</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#cross-interaction" id="toc-cross-interaction" class="nav-link" data-scroll-target="#cross-interaction"><span class="header-section-number">4</span> Cross Interaction</a>
+  <ul class="collapse">
+  <li><a href="#cross-filtering" id="toc-cross-filtering" class="nav-link" data-scroll-target="#cross-filtering"><span class="header-section-number">4.1</span> Cross-filtering</a></li>
+  <li><a href="#how-to-use" id="toc-how-to-use" class="nav-link" data-scroll-target="#how-to-use"><span class="header-section-number">4.2</span> How to use</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">4.3</span> Limitations</a></li>
+  </ul></li>
+  <li><a href="#user-exploration" id="toc-user-exploration" class="nav-link" data-scroll-target="#user-exploration"><span class="header-section-number">5</span> User Exploration</a>
+  <ul class="collapse">
+  <li><a href="#interactive-navigation" id="toc-interactive-navigation" class="nav-link" data-scroll-target="#interactive-navigation"><span class="header-section-number">5.1</span> Interactive Navigation</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Muhammadrizkybagas/blob/main/chapter2.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/Muhammadrizkybagas/edit/main/chapter2.qmd" class="toc-action"><i class="bi empty"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter1.html"><strong>BAB</strong></a></li><li class="breadcrumb-item"><a href="./chapter2.html">2. Interactive Dashboard</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">INTERACTIVE DASHBOARD</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">March 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In <a href="https://lookerstudio.google.com">Looker Studio</a>, interactivity helps stakeholders quickly focus on the information that matters most. This is especially useful when analyzing trends, comparing categories, or investigating performance across different segments.</p>
+<p>By adding filters and navigation controls, dashboards become tools for data exploration, not just data display.</p>
+<section id="time-filtering" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Time Filtering</h1>
+<p>Time filtering allows users to analyze data within a specific time period. This is important for identifying trends, seasonal patterns, or performance changes over time.</p>
+<p><a href="https://lookerstudio.google.com">Looker Studio</a> provides built-in date filtering tools that make it easy for users to adjust the time range without modifying the dataset.</p>
+<section id="date-range-filter" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="date-range-filter"><span class="header-section-number">1.1</span> Date Range Filter</h2>
+<p>The Advanced Date Functionality is available in the date picker in Looker Studio.</p>
+<p>This feature helps users combine marketing data from sources like <strong>Google Analytics</strong>, <strong>Google BigQuery</strong>, <strong>Google Ads</strong>, and <strong>Spreadsheet</strong>s. It also allows teams to create reports, visualize results, and collaborate on dashboards using access permissions.</p>
+<p><img class="fotbar" src="img/time-filter.webp"></p>
+<ol type="1">
+<li>Open the report that you want to give a rolling timeframe.</li>
+<li>Click on <strong>Edit.</strong></li>
+</ol>
+<p>Next, create a chart that matches the selected time range. Add a time series chart in Looker Studio to view data based on different date ranges.</p>
+<ol start="3" type="1">
+<li>To do this, click <strong>Add as chart</strong> and select <strong>Time series chart</strong>.</li>
+</ol>
+<p><img class="fotbar" src="img/time-filter2.webp"></p>
+<p>On the Looker Studio space, the time series chart will be displayed.</p>
+<ol start="4" type="1">
+<li>By default, charts in Looker Studio use the <strong>Auto</strong> date range, which displays data from the last 28 days.</li>
+</ol>
+<p><img class="fotbar" src="img/time-filter3.webp"></p>
+<ol start="5" type="1">
+<li>However, Looker Studio provides several options to customize the date range. You can choose a different time period by selecting <strong>Custom</strong> default date range.</li>
+</ol>
+<p><img class="fotbar" src="img/time-filter4.webp"></p>
+<ol start="6" type="1">
+<li>Next, open the date range selector under the Custom date range option in Looker Studio to see the available date range options.</li>
+</ol>
+<p><img class="fotbar" src="img/time-filter5.webp"></p>
+<ol start="7" type="1">
+<li>Then, click the date range dropdown menu in the top-right corner of the window in Looker Studio.</li>
+</ol>
+<p><img class="fotbar" src="img/time-filter6.webp"></p>
+<ol start="8" type="1">
+<li>In Looker Studio, the dropdown menu provides several date options. One of them is <strong>Fixed</strong>, which allows you to set a specific start date and end date.</li>
+</ol>
+<p><img class="fotbar" src="img/time-filter7.webp"></p>
+<p>Instead of showing the last 28 days, you can set a fixed range, for example May 1 to May 14.</p>
+<ol start="9" type="1">
+<li>After choosing the date range in Looker Studio, click <strong>Apply.</strong></li>
+</ol>
+<p><img class="fotbar" src="img/time-filter8.webp"></p>
+<ol start="10" type="1">
+<li>Click on <strong>View</strong> to see a preview of the date range selected.</li>
+</ol>
+<p>Regardless of the date when the end-user accesses this chart and views this report, they’re always going to see the report from the first of May to the 14th of May.</p>
+<p><strong>Rolling Time Frame with Dynamic Dates</strong></p>
+<p>The Fixed date option is static, but Looker Studio also provides dynamic date options based on when the report is opened.</p>
+<p>These options include last 7, 14, 28, or 30 days, as well as last calendar week, month, quarter, or year.</p>
+<p><img class="fotbar" src="img/time-filter8.webp"></p>
+<p>Sometimes we need more flexible date ranges that are not available in the standard options in Looker Studio.</p>
+<p>For example, showing data from two months ago until two weeks ago, the week before yesterday, or the last three weeks excluding the current week.</p>
+<p>To create these kinds of ranges, we need to use the Advanced date settings to customize a rolling timeframe.</p>
+</section>
+</section>
+<section id="category-filtering" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Category Filtering</h1>
+<p>A filter in Looker Studio controls which data appears in charts, tables, and reports. Multiple filters can be applied within the same report.</p>
+<p>Filters are different from controls. A filter is static and can only be set in edit mode, while a control is dynamic and can be used by viewers to interact with the report.</p>
+<section id="create-filter" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="create-filter"><span class="header-section-number">2.1</span> Create Filter</h2>
+<p><strong>Open the filter editor</strong></p>
+<ul>
+<li>From the top menu: <strong>Resources</strong> &gt; <strong>Manage Filters</strong> &gt; <strong>Add a filter</strong></li>
+<li>Or directly from a visualization in your report: <strong>Add filter</strong></li>
+</ul>
+<p><img class="fotbar" src="img/filter.gif"></p>
+<p><strong>Define the filter conditions</strong></p>
+<p>When creating a filter in Looker Studio, you need to choose the filter name, data source, include or exclude option, and the field to apply it to.</p>
+<p>You can also add <strong>multiple conditions</strong> using logical operators:</p>
+<ul>
+<li><strong>AND</strong> → all conditions must be true</li>
+<li><strong>OR</strong> → at least one condition must be true</li>
+</ul>
+<p>Examples of filters:</p>
+<ul>
+<li>Display only campaigns that start with “SEARCH.”</li>
+</ul>
+<p><img class="fotbar" src="img/filter.png"></p>
+<ul>
+<li>Exclude “(not set)” values from the Source dimension.</li>
+</ul>
+<p><img class="fotbar" src="img/filter2.png"></p>
+</section>
+<section id="add-filter" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="add-filter"><span class="header-section-number">2.2</span> Add Filter</h2>
+<p>There are three ways to apply a filter in Looker Studio.</p>
+<p><strong>At the report level</strong></p>
+<p>If you apply a filter at the report level, it will affect all pages and all visualizations.</p>
+<ul>
+<li>Click <strong>File</strong> &gt; <strong>Report Settings</strong></li>
+<li>In the right panel, click <strong>Add filter</strong></li>
+<li>Choose your filter</li>
+</ul>
+<p><img class="fotbar" src="img/filter2.gif"></p>
+</section>
+<section id="drop-down-filter" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="drop-down-filter"><span class="header-section-number">2.3</span> Drop-down Filter</h2>
+<p>A drop-down list filter is a compact menu from which Looker users can select one or multiple values. It’s great for dimensions with numerous values, such as campaign names or countries.</p>
+<p>Marketers can choose specific campaigns to view performance metrics, focusing on areas of interest without being overwhelmed by a range of irrelevant data points from other performance channels.</p>
+<section id="create-a-drop-down-filter" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="create-a-drop-down-filter"><span class="header-section-number">2.3.1</span> Create a Drop-down Filter</h3>
+<ol type="1">
+<li><strong>Open the Control Menu</strong></li>
+</ol>
+<p>Go to the top toolbar in Looker Studio and click <strong>Add a control</strong> &gt; <strong>Drop-down list</strong></p>
+<p><img class="fotbar" src="img/dropdown.png"></p>
+<ol start="2" type="1">
+<li><strong>Step 2 — Place the Dropdown Control on the Dashboard</strong></li>
+</ol>
+<p>After selecting <strong>Dropdown list</strong>, click anywhere on the dashboard canvas to place the filter.</p>
+<p>The dropdown control will appear as a small interactive component on the dashboard. You can move or resize this control to match the layout of your dashboard.</p>
+<p><img class="fotbar" src="img/dropdown2.png"></p>
+<ol start="3" type="1">
+<li><strong>Configure the Dropdown Field</strong></li>
+</ol>
+<p>After placing the dropdown control, you need to configure what data the filter will use. On the right side of the screen, you will see the <strong>Control settings panel</strong>.</p>
+<p>In this panel, look for the Control field option. This field determines which dimension will be used for filtering the data. Initially, the dropdown may use a default field such as <strong>Date.</strong></p>
+<p><img class="fotbar" src="img/dropdown3.png"></p>
+<ol start="4" type="1">
+<li><strong>Change the Filter Dimension</strong></li>
+</ol>
+<p>To analyze acquisition channels, the filter dimension can be changed. In the <strong>Control field</strong> section, search for and select <strong>Session source</strong>.</p>
+<p>This configuration allows the dropdown to filter the dashboard data based on different traffic sources. Once selected, the dropdown label will automatically update to <strong>Session source</strong>.</p>
+<p><img class="fotbar" src="img/dropdown4.png"></p>
+<p><strong>Dropdown filters</strong> are one of the most useful interactive controls in Looker Studio dashboards. They allow users to dynamically filter data without editing the report structure.</p>
+<p>By selecting different values in the dropdown list, users can explore data from different perspectives and focus on the information that is most relevant to their analysis.</p>
+</section>
+</section>
+</section>
+<section id="segmentation" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Segmentation</h1>
+<p>If a dashboard contains too much information, <strong>data segmentation in Looker Studio</strong> can help. By using filters, data can be divided into smaller and more focused views.</p>
+<p>For example, you can display only mobile traffic, visitors from the UK, or specific campaigns. This helps present data more clearly without overwhelming users.</p>
+<p>This guide covers chart, page, and report-level filters, interactive filter controls, grouping filters with charts, and best practices for using filters effectively.</p>
+<p><strong>WHAT IS DATA SEGEMENTATION IN LOOKER STUDIO?</strong></p>
+<p><strong>Data segmentation</strong> in Looker Studio means dividing data into smaller groups to focus on the most important insights, such as device type, location, or user behavior.</p>
+<p>Looker Studio provides several filtering levels:</p>
+<ul>
+<li><strong>Chart-level filter</strong> → applies to one specific chart</li>
+<li><strong>Page-level filter</strong> → applies to all charts on a page</li>
+<li><strong>Report-level filter</strong> → applies to the entire report</li>
+</ul>
+<p>Let’s look at each in a bit more detail.</p>
+<section id="segment-filtering" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="segment-filtering"><span class="header-section-number">3.1</span> Segment Filtering</h2>
+<section id="chart-level-filters" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="chart-level-filters"><span class="header-section-number">3.1.1</span> Chart-level filters</h3>
+<p>Use chart-level filters when you want to segment data for a single chart without affecting others.</p>
+<p>Steps:</p>
+<ol type="1">
+<li>Select the chart you want to filter</li>
+<li>In the Setup panel, click <strong>Add a filter</strong></li>
+<li>Define your condition, for example:</li>
+</ol>
+<blockquote class="blockquote">
+<p><code>Include → Device Category → Equals → Mobile</code> (to show only mobile traffic)</p>
+</blockquote>
+<blockquote class="blockquote">
+<p><code>Include → Page → Contains → /en/</code> (to focus on a specific page section)</p>
+</blockquote>
+<p>This lets you customize one chart independently from the rest of the dashboard.</p>
+</section>
+<section id="page-level-filters" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="page-level-filters"><span class="header-section-number">3.1.2</span> Page-level filters</h3>
+<p>Use page-level filters when you want all charts on a page to show the same data segment, such as UK visitors.</p>
+<p>Steps:</p>
+<ul>
+<li>Go to <strong>Page</strong> → <strong>Current page settings</strong></li>
+<li><strong>Add a filter</strong> in the Setup panel</li>
+<li>Define your filter, for example:</li>
+</ul>
+<blockquote class="blockquote">
+<p>Include → Country → Equals → United Kingdom</p>
+</blockquote>
+<p>Now, every chart on the page will automatically reflect the UK data, saving you from applying the filter to each chart individually.</p>
+</section>
+<section id="report-level-filters" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="report-level-filters"><span class="header-section-number">3.1.3</span> Report-level filters</h3>
+<p>Use report-level filters when the whole report should focus on a single segment, such as users from a specific campaign.</p>
+<p>Steps:</p>
+<ul>
+<li>Go to <strong>Resource</strong> → <strong>Manage filters</strong> to create your filter, or</li>
+<li>Go to <strong>File</strong> → <strong>Report Settings</strong> and scroll to Report Filter</li>
+</ul>
+<p>Once applied, this filter applies to every chart on every page, ensuring consistent reporting throughout the report.</p>
+</section>
+<section id="adding-interactive-filter-controls" class="level3" data-number="3.1.4">
+<h3 data-number="3.1.4" class="anchored" data-anchor-id="adding-interactive-filter-controls"><span class="header-section-number">3.1.4</span> Adding interactive filter controls</h3>
+<p>One great feature in Looker Studio is letting viewers segment data themselves.</p>
+<p>Steps to add interactive controls:</p>
+<ul>
+<li>Click <strong>Add a control</strong> in the toolbar</li>
+<li>Choose a control type, like <strong>Dropdown</strong> or <strong>Slider</strong></li>
+<li>Configure it to filter by a dimension, such as <code>Device Category</code> or <code>Country</code></li>
+</ul>
+<p>For example, a dropdown letting users select <em>Mobile</em>, <em>Desktop</em>, or <em>Tablet</em> makes the report interactive and easier to explore.</p>
+</section>
+<section id="grouping-filter-controls-with-specific-charts" class="level3" data-number="3.1.5">
+<h3 data-number="3.1.5" class="anchored" data-anchor-id="grouping-filter-controls-with-specific-charts"><span class="header-section-number">3.1.5</span> Grouping filter controls with specific charts</h3>
+<p>If you want a filter control to affect only certain charts instead of the whole page, you can use grouping.</p>
+<p>Steps:</p>
+<ul>
+<li>Select the <strong>filter control</strong> and the charts you want it to affect</li>
+<li><strong>Right-click</strong> → <strong>Group</strong></li>
+</ul>
+<p>This limits the filter to only those selected elements, which is useful for building modular dashboards.</p>
+</section>
+</section>
+</section>
+<section id="cross-interaction" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Cross Interaction</h1>
+<p>Cross-interaction allows charts in a dashboard to interact with each other. Instead of manually applying filters, users can click on a chart element to automatically update other charts.</p>
+<section id="cross-filtering" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="cross-filtering"><span class="header-section-number">4.1</span> Cross-filtering</h2>
+<p>Dynamic cross filtering is an interactive feature in Looker Studio that links charts within a report.</p>
+<p>When a user clicks a value in one chart (like a bar, line, or table), all other charts update automatically to show only data related to that selection.</p>
+<p>This makes each chart act as an interactive filter.</p>
+<p><img class="fotbar" src="img/cross-filter.gif"></p>
+<p>This feature lets you:</p>
+<ul>
+<li>Explore data dynamically without changing existing filters</li>
+<li>Create interactive dashboards</li>
+<li>Analyze data subsets quickly</li>
+<li>Make data easier to read and interpret</li>
+</ul>
+<p>By default, cross filtering applies to the whole page, but you can disable it on specific charts if needed.</p>
+<p>It does not override existing filters; it refines the currently filtered data. A reset button is also available to clear all selections at once.</p>
+</section>
+<section id="how-to-use" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="how-to-use"><span class="header-section-number">4.2</span> How to use</h2>
+<p>Cross filtering is enabled by default on all compatible charts in Looker Studio.</p>
+<p>To check or change it:</p>
+<ul>
+<li>Select the chart</li>
+<li>Open the <strong>Setup</strong> tab in the right-hand panel</li>
+<li>Go to <strong>Chart interactions</strong></li>
+<li>Check the <strong>Cross-filtering</strong> option to enable, or uncheck to disable</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Disabling cross filtering only stops click-based filtering; it does not remove the chart’s overall filtering capability.</p>
+</div>
+</div>
+<p><img class="fotbar" src="img/cross-filter.gif"></p>
+</section>
+<section id="limitations" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="limitations"><span class="header-section-number">4.3</span> Limitations</h2>
+<p>For cross filtering to work correctly in Looker Studio, these conditions must be met:</p>
+<ul>
+<li>Charts must use the <strong>same data source</strong>.</li>
+<li>Charts cannot be <strong>Pivot Tables</strong> or <strong>Scorecards</strong>, as these don’t trigger cross filtering.</li>
+<li>Cross filters do not replace global filters or controls (like date selectors); they work alongside them.</li>
+</ul>
+</section>
+</section>
+<section id="user-exploration" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> User Exploration</h1>
+<p>A well-designed dashboard should support users who want to explore data independently. Instead of relying on static reports, users should be able to navigate the dashboard and investigate insights on their own.</p>
+<section id="interactive-navigation" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="interactive-navigation"><span class="header-section-number">5.1</span> Interactive Navigation</h2>
+<p>Interactive navigation helps users move between different views or sections of a dashboard.</p>
+<p><strong>Examples include:</strong></p>
+<ul>
+<li>Navigating between overview and detailed analysis pages</li>
+<li>Switching between sales and marketing dashboards</li>
+<li>Exploring different product segments</li>
+</ul>
+<p>Navigation controls help organize complex dashboards and make them easier to use.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Muhammadrizkybagas\.github\.io\/Data-Analyst-with-Looker-Studio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Bootcamp Data Analyst</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Muhammadrizkybagas/blob/main/chapter2.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/Muhammadrizkybagas/edit/main/chapter2.qmd" class="toc-action"><i class="bi empty"></i>Edit this page</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

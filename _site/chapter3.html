@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-03-08">
+
+<title>DASHBOARD DESIGN – Looker Studio Data Analytics Bootcamp</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2c70ee9cb39a79c0c719330d5428fe92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter1.html"><strong>BAB</strong></a></li><li class="breadcrumb-item"><a href="./chapter3.html">3. Dashboard Design</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./img/itsb.jpg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./img/itsb.jpg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Looker Studio Data Analytics Bootcamp</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Muhammadrizkybagas" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
+    <a href="https://instagram.com/mhmmd.rizky_bagas" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-instagram"></i></a>
+    <a href="https://muhammadrizkybagas.github.io/portofolio1/" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>CONTENT</strong></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text"><strong>BAB</strong></span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Looker Studio Fundamentals</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Interactive Dashboard</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Dashboard Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Dashboard Development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Real Estate Case Dashboard</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#theme-styling" id="toc-theme-styling" class="nav-link active" data-scroll-target="#theme-styling"><span class="header-section-number">1</span> Theme &amp; Styling</a>
+  <ul class="collapse">
+  <li><a href="#theme-application" id="toc-theme-application" class="nav-link" data-scroll-target="#theme-application"><span class="header-section-number">1.1</span> Theme Application</a></li>
+  </ul></li>
+  <li><a href="#typography" id="toc-typography" class="nav-link" data-scroll-target="#typography"><span class="header-section-number">2</span> Typography</a>
+  <ul class="collapse">
+  <li><a href="#font-hierarchy" id="toc-font-hierarchy" class="nav-link" data-scroll-target="#font-hierarchy"><span class="header-section-number">2.1</span> Font Hierarchy</a>
+  <ul class="collapse">
+  <li><a href="#applying-font-hierarchy" id="toc-applying-font-hierarchy" class="nav-link" data-scroll-target="#applying-font-hierarchy"><span class="header-section-number">2.1.1</span> Applying Font Hierarchy</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#color-strategy" id="toc-color-strategy" class="nav-link" data-scroll-target="#color-strategy"><span class="header-section-number">3</span> Color Strategy</a>
+  <ul class="collapse">
+  <li><a href="#primary-vs-accent-colors" id="toc-primary-vs-accent-colors" class="nav-link" data-scroll-target="#primary-vs-accent-colors"><span class="header-section-number">3.1</span> Primary vs Accent Colors</a>
+  <ul class="collapse">
+  <li><a href="#primary-colors" id="toc-primary-colors" class="nav-link" data-scroll-target="#primary-colors"><span class="header-section-number">3.1.1</span> Primary Colors</a></li>
+  <li><a href="#accent-colors" id="toc-accent-colors" class="nav-link" data-scroll-target="#accent-colors"><span class="header-section-number">3.1.2</span> Accent Colors</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#layout-structure" id="toc-layout-structure" class="nav-link" data-scroll-target="#layout-structure"><span class="header-section-number">4</span> Layout Structure</a>
+  <ul class="collapse">
+  <li><a href="#grid-alignment" id="toc-grid-alignment" class="nav-link" data-scroll-target="#grid-alignment"><span class="header-section-number">4.1</span> Grid Alignment</a></li>
+  </ul></li>
+  <li><a href="#visual-hierarchy" id="toc-visual-hierarchy" class="nav-link" data-scroll-target="#visual-hierarchy"><span class="header-section-number">5</span> Visual Hierarchy</a>
+  <ul class="collapse">
+  <li><a href="#kpi-highlighting" id="toc-kpi-highlighting" class="nav-link" data-scroll-target="#kpi-highlighting"><span class="header-section-number">5.1</span> KPI Highlighting</a>
+  <ul class="collapse">
+  <li><a href="#size-emphasis" id="toc-size-emphasis" class="nav-link" data-scroll-target="#size-emphasis"><span class="header-section-number">5.1.1</span> Size Emphasis</a></li>
+  <li><a href="#contrast-and-color" id="toc-contrast-and-color" class="nav-link" data-scroll-target="#contrast-and-color"><span class="header-section-number">5.1.2</span> Contrast and Color</a></li>
+  <li><a href="#typography-emphasis" id="toc-typography-emphasis" class="nav-link" data-scroll-target="#typography-emphasis"><span class="header-section-number">5.1.3</span> Typography Emphasis</a></li>
+  <li><a href="#positioning" id="toc-positioning" class="nav-link" data-scroll-target="#positioning"><span class="header-section-number">5.1.4</span> Positioning</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Muhammadrizkybagas/blob/main/chapter3.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/Muhammadrizkybagas/edit/main/chapter3.qmd" class="toc-action"><i class="bi empty"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter1.html"><strong>BAB</strong></a></li><li class="breadcrumb-item"><a href="./chapter3.html">3. Dashboard Design</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">DASHBOARD DESIGN</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">March 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A well-designed dashboard helps users understand data quickly and accurately. Good design is not only about visual appearance but also about how information is structured and prioritized. In this section, participants will learn how to apply design principles that improve <strong>readability</strong>, <strong>clarity</strong>, and <strong>insight delivery in a dashboard</strong>.</p>
+<section id="theme-styling" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Theme &amp; Styling</h1>
+<p>Theme and styling help create a consistent visual identity across the dashboard. In <a href="https://lookerstudio.google.com">Looker Studio</a>, themes control colors, fonts, and visual formatting so that all components follow the same design standard.</p>
+<p>Using a consistent theme improves clarity and prevents visual confusion. It also helps users quickly recognize patterns and important information in the dashboard.</p>
+<section id="theme-application" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="theme-application"><span class="header-section-number">1.1</span> Theme Application</h2>
+<p><a href="https://lookerstudio.google.com">Looker Studio</a> provides predefined themes that can be applied directly to a report. These themes include predefined color palettes, typography settings, and chart styles that automatically format the dashboard layout.</p>
+<p><a href="https://lookerstudio.google.com">Looker Studio</a> provides a set of default themes that any user can apply without deep configuration. To use one:</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Use themes in Looker Studio">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Use themes in Looker Studio
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Open your report in <strong>Edit mode</strong></li>
+<li>In the top menu bar, click <strong>File</strong> &gt; <em>Theme and layout</em></li>
+<li>In the right-hand panel, open the <strong>Theme</strong> tab</li>
+<li>Choose one of the standard themes from the list</li>
+</ol>
+</div>
+</div>
+<p>That’s it. The selected theme will automatically apply to your report.</p>
+<p><img class="fotbar" src="img/theme.gif"></p>
+<p>If the automatically generated theme isn’t perfect or requires adjustments, you can manually tweak each part of it. To do this:</p>
+<ul>
+<li>Select the theme you want to edit</li>
+<li>Click <strong>Customize</strong> at the top of the panel</li>
+</ul>
+<p>You can then adjust:</p>
+<ul>
+<li>Main colors (accent, background, text, axes, etc.)</li>
+<li>Fonts (global and per element type)</li>
+<li>Chart styles (background color, border style, transparency, corner shape, layout, and more)</li>
+</ul>
+<p>Once you achieve the desired visual result, your theme setup is complete.</p>
+<p><img class="fotbar" src="img/theme-2.gif"></p>
+</section>
+</section>
+<section id="typography" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Typography</h1>
+<p>Typography refers to how text is displayed in a dashboard. In <a href="https://lookerstudio.google.com">Looker Studio</a>, typography controls the appearance of titles, labels, metrics, and descriptions.</p>
+<p><a href="https://lookerstudio.google.com">Looker Studio</a> provides several built-in fonts such as Roboto, Open Sans, Arial, Montserrat, and Lato, which are commonly used in dashboards because they are clean and easy to read.</p>
+<section id="font-hierarchy" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="font-hierarchy"><span class="header-section-number">2.1</span> Font Hierarchy</h2>
+<p>In a dashboard, not all information should have the same visual emphasis. <code>Titles</code>, <code>key metrics</code>, and <code>labels</code> should have different sizes and weights so users can easily understand the structure of the report.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="A typical dashboard hierarchy">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>A typical dashboard hierarchy
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 45%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Level</strong></th>
+<th><strong>Purpose</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Title</td>
+<td>Dashboard or section heading</td>
+<td>“Monthly Sales Dashboard”</td>
+</tr>
+<tr class="even">
+<td>Metric</td>
+<td>Important KPIs</td>
+<td>Revenue, Conversion Rate</td>
+</tr>
+<tr class="odd">
+<td>Label</td>
+<td>Supporting information</td>
+<td>Category, Date, Region</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="applying-font-hierarchy" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="applying-font-hierarchy"><span class="header-section-number">2.1.1</span> Applying Font Hierarchy</h3>
+<p>In <a href="https://lookerstudio.google.com">Looker Studio</a>, font settings can be adjusted through the Theme and Layout panel or directly within each chart component.</p>
+<p>Basic steps to modify typography:</p>
+<ol type="1">
+<li>Select a chart or text element.</li>
+<li>Open the Style panel on the right side.</li>
+<li>Choose the font family, font size, and font weight.</li>
+<li>Apply consistent settings across titles, metrics, and labels.</li>
+</ol>
+<p><img class="fotbar" src="img/typo.gif"></p>
+<p>Typography in dashboards is like good plumbing – when it’s done right, nobody notices it, but when it’s wrong, everything breaks down.</p>
+<p>Font Hierarchy Guidelines:</p>
+<ul>
+<li><strong>Headers</strong>: 24-32px, bold weight, short and descriptive</li>
+<li><strong>Subheaders</strong>: 16-20px, medium weight, contextual information</li>
+<li><strong>Body/Data</strong>: 12-14px, regular weight, high readability</li>
+<li><strong>Annotations</strong>: 10-12px, light weight, supplementary details</li>
+</ul>
+<p><strong>Font Choice</strong>: Stick to system fonts or widely supported web fonts. Avoid decorative fonts in data contexts – readability trumps personality every time.</p>
+</section>
+</section>
+</section>
+<section id="color-strategy" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Color Strategy</h1>
+<p>Color is one of the most powerful visual elements in dashboard design. Effective dashboards usually rely on a limited color palette.</p>
+<p>Using too many colors can create visual noise and make it difficult for users to focus on the most important information.</p>
+<section id="primary-vs-accent-colors" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="primary-vs-accent-colors"><span class="header-section-number">3.1</span> Primary vs Accent Colors</h2>
+<p>Color hierarchy in dashboards typically consists of primary colors and accent colors. Each color plays a different role in guiding user attention.</p>
+<section id="primary-colors" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="primary-colors"><span class="header-section-number">3.1.1</span> Primary Colors</h3>
+<p>Primary colors represent the main visual identity of a dashboard. They are used consistently across charts, titles, and interface elements to create a unified appearance.</p>
+<p>Primary colors usually reflect the organization’s brand color and serve as the dominant color throughout the report. Because they appear frequently, they should remain visually balanced and not overly saturated.</p>
+<p>In <a href="https://lookerstudio.google.com">Looker Studio</a> dashboards, primary colors are commonly used for:</p>
+<ul>
+<li>Main data series in charts</li>
+<li>Section titles or headers</li>
+<li>Key interface elements</li>
+</ul>
+<p>Using the same primary color consistently helps users build familiarity with the dashboard structure.</p>
+</section>
+<section id="accent-colors" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="accent-colors"><span class="header-section-number">3.1.2</span> Accent Colors</h3>
+<p>Accent colors are used sparingly to highlight important insights. Because they appear less frequently than primary colors, they naturally attract attention.</p>
+<p>Accent colors are often applied to elements that require immediate focus, such as KPI indicators, alerts, or significant changes in performance.</p>
+<p>For example:</p>
+<ul>
+<li>Red may highlight negative performance</li>
+<li>Green may indicate positive growth</li>
+<li>Orange or yellow may signal warnings or attention areas</li>
+</ul>
+<p>Since accent colors draw strong visual attention, they should be used carefully and only for critical insights.</p>
+<hr>
+<p>Applying Color Hierarchy in Dashboards</p>
+<p>A practical approach for dashboard color usage is the 60-30-10 rule:</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Color Rule">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Color Rule
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Usage</strong></th>
+<th><strong>Color Role</strong></th>
+<th><strong>Example</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>60%</td>
+<td>Neutral colors</td>
+<td>Background, gridlines</td>
+</tr>
+<tr class="even">
+<td>30%</td>
+<td>Primary color</td>
+<td>Main charts</td>
+</tr>
+<tr class="odd">
+<td>10%</td>
+<td>Accent colors</td>
+<td>KPIs, alerts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Visual seperti ini sangat efektif untuk training dashboard design.</p>
+</section>
+</section>
+</section>
+<section id="layout-structure" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Layout Structure</h1>
+<p>Layout structure is the way charts, filters, and text are arranged in a dashboard. A good layout helps users read and understand the information easily.</p>
+<p>In most dashboards, KPIs are placed at the top, followed by charts and supporting tables. This order helps users see the main results first before looking at more detailed data.</p>
+<p>A balanced layout also makes the dashboard clearer and easier to read.</p>
+<section id="grid-alignment" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="grid-alignment"><span class="header-section-number">4.1</span> Grid Alignment</h2>
+<p>Grid arrangement is a layout technique used to place dashboard elements along consistent horizontal and vertical lines. It helps charts, filters, and text appear balanced and easy to read.</p>
+<p>In <a href="https://lookerstudio.google.com">Looker Studio</a>, using a grid keeps the spacing between elements consistent. When components are aligned, the dashboard looks more professional and easier to understand. Misaligned elements can make the dashboard look messy and harder to read.</p>
+<p>A common dashboard layout structure follows this arrangement:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Section</strong></th>
+<th><strong>Content</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Top Section</td>
+<td>KPI cards and summary metrics</td>
+</tr>
+<tr class="even">
+<td>Middle Section</td>
+<td>Main charts showing trends or comparisons</td>
+</tr>
+<tr class="odd">
+<td>Bottom Section</td>
+<td>Detailed tables or supporting data</td>
+</tr>
+</tbody>
+</table>
+<p>Several design practices help create balanced dashboards:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Principle</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consistent spacing</td>
+<td>Maintain equal distance between charts</td>
+</tr>
+<tr class="even">
+<td>Visual grouping</td>
+<td>Place related charts close together</td>
+</tr>
+<tr class="odd">
+<td>Top-down hierarchy</td>
+<td>Show summary information first</td>
+</tr>
+<tr class="even">
+<td>Balanced distribution</td>
+<td>Avoid placing too many charts in one area</td>
+</tr>
+</tbody>
+</table>
+<p><img class="fotbar" src="img/layout.png"></p>
+</section>
+</section>
+<section id="visual-hierarchy" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Visual Hierarchy</h1>
+<p>Visual hierarchy refers to the arrangement of dashboard elements according to their importance. It guides users to see the most important information first and then move toward supporting details in a logical order.</p>
+<p>In dashboard design, visual hierarchy acts as a visual roadmap that directs the user’s attention through the report. Without a clear hierarchy, users may feel overwhelmed and struggle to understand which metrics matter most.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Effective visual hierarchy">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Effective visual hierarchy
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Direct attention to the most important metrics</li>
+<li>Create a clear flow when reading the dashboard</li>
+<li>Reduce cognitive load when interpreting data</li>
+</ul>
+</div>
+</div>
+<p>When hierarchy is applied properly, users can quickly identify key insights without needing to analyze every chart individually.</p>
+<section id="kpi-highlighting" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="kpi-highlighting"><span class="header-section-number">5.1</span> KPI Highlighting</h2>
+<p>Key Performance Indicators (KPIs) represent the most critical metrics in a dashboard. Because these metrics are directly related to business performance, they should be visually emphasized.</p>
+<p>Visual hierarchy can highlight KPIs using several design techniques.</p>
+<section id="size-emphasis" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="size-emphasis"><span class="header-section-number">5.1.1</span> Size Emphasis</h3>
+<p>One simple way to create visual hierarchy is by using different sizes for elements.</p>
+<ul>
+<li>Display main KPIs in a larger size than other metrics</li>
+<li>Use bigger charts for the most important data</li>
+<li>Apply larger font sizes for titles and key numbers</li>
+</ul>
+<p>Larger elements usually attract attention first, which helps users quickly identify the most important information on the dashboard.</p>
+</section>
+<section id="contrast-and-color" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="contrast-and-color"><span class="header-section-number">5.1.2</span> Contrast and Color</h3>
+<p>On light dashboard backgrounds, darker colors create stronger contrast, so they usually appear more important.</p>
+<ul>
+<li>Use darker colors for primary data</li>
+<li>Use lighter colors for secondary information</li>
+<li>Keep gridlines or borders <strong>less bright</strong> so they don’t distract from the main data</li>
+</ul>
+<p>Research also shows that high-contrast elements can be recognized faster by the human brain.</p>
+<p><strong>Color saturation</strong> refers to how strong or intense a color appears.</p>
+<ul>
+<li><strong>High saturation</strong> attracts attention and highlights important data</li>
+<li><strong>Low saturation</strong> is better for supporting information</li>
+<li><strong>Grayscale colors</strong> usually appear the least important</li>
+</ul>
+<p>By adjusting color saturation, designers can create a <strong>clear visual hierarchy</strong> in a dashboard.</p>
+<p><img class="fotbar" src="img/contrast.webp"></p>
+</section>
+<section id="typography-emphasis" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="typography-emphasis"><span class="header-section-number">5.1.3</span> Typography Emphasis</h3>
+<p>Typography also plays an important role in creating visual contrast in a dashboard.</p>
+<ul>
+<li><strong>Bold text</strong> is usually used to highlight important information or key values, because it stands out more clearly than other text.</li>
+<li><strong>Regular text</strong> is suitable for most content, such as descriptions or standard labels.</li>
+<li><strong>Italic text</strong> is commonly used for notes, annotations, or additional information that supports the main content.</li>
+</ul>
+<p>Studies using eye-tracking technology show that bold text can be processed about 11% faster than regular text in dashboard environments. For this reason, bold formatting is often used for the most important labels and values.</p>
+<p><img class="fotbar" src="img/typography.webp"></p>
+</section>
+<section id="positioning" class="level3" data-number="5.1.4">
+<h3 data-number="5.1.4" class="anchored" data-anchor-id="positioning"><span class="header-section-number">5.1.4</span> Positioning</h3>
+<p>Dashboard viewers typically scan reports from top to bottom and left to right. For this reason, primary KPIs should be positioned at the top section of the dashboard so users can see them immediately.</p>
+<hr>
+<p>When these techniques are applied together, dashboards clearly communicate which metrics represent the most important insights.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Muhammadrizkybagas\.github\.io\/Data-Analyst-with-Looker-Studio\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Bootcamp Data Analyst</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Muhammadrizkybagas/blob/main/chapter3.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/Muhammadrizkybagas/edit/main/chapter3.qmd" class="toc-action"><i class="bi empty"></i>Edit this page</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
